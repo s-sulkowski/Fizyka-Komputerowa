@@ -8,9 +8,9 @@ def RK4(f, t, y, dt):
     k4 = f(t + dt, y + dt * k3)
     return y + (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4)
 
-N_osc = 100
-dt_2 = 0.005
-Nt_2 = 10000
+N_osc = 100 # liczba oscylatorów
+dt_2 = 0.005 # krok czasowy
+Nt_2 = 10000 
 K_funkc = 0.5 #slabe sprzezenie oscylatory na siebie nie wplywaja
 K_sync = 5.0 #silne sprzezenie oscylatory sie sychronizuja
 
@@ -91,29 +91,38 @@ ax_p2.set_rticks([])
 plt.tight_layout()
 
 # --- WYKRES 3: Mapy cieplne faz ---
-fig_theta, (ax_t1, ax_t2) = plt.subplots(1, 2, figsize=(12, 5))
+fig_theta, (ax_t1, ax_t2) = plt.subplots(
+    1, 2, figsize=(13, 5), sharey=True, layout="constrained"
+)
 
 im_t1 = ax_t1.imshow(
-    np.abs(theta_hist_funkc).T,
+    theta_hist_funkc.T % (2 * np.pi),
     aspect="auto",
     origin="lower",
-    extent=[0, Nt_2 * dt_2, 0, N_osc]
+    extent=[0, Nt_2 * dt_2, 0, N_osc],
+    cmap="hsv",
+    interpolation="nearest",
+    vmin=0,
+    vmax=2 * np.pi
 )
-ax_t1.set_title(f"|theta_i(t)| dla K = {K_funkc}")
+ax_t1.set_title(f"A) Brak Synchronizacji (K = {K_funkc})")
 ax_t1.set_xlabel("Czas (t)")
 ax_t1.set_ylabel("Indeks oscylatora (i)")
-fig_theta.colorbar(im_t1, ax=ax_t1, label="|theta_i| [rad]")
 
 im_t2 = ax_t2.imshow(
-    np.abs(theta_hist_sync).T,
+    theta_hist_sync.T % (2 * np.pi),
     aspect="auto",
     origin="lower",
-    extent=[0, Nt_2 * dt_2, 0, N_osc]
+    extent=[0, Nt_2 * dt_2, 0, N_osc],
+    cmap="hsv",
+    interpolation="nearest",
+    vmin=0,
+    vmax=2 * np.pi
 )
-ax_t2.set_title(f"|theta_i(t)| dla K = {K_sync}")
+ax_t2.set_title(f"B) Pełna Synchronizacja (K = {K_sync})")
 ax_t2.set_xlabel("Czas (t)")
-ax_t2.set_ylabel("Indeks oscylatora (i)")
-fig_theta.colorbar(im_t2, ax=ax_t2, label="|theta_i| [rad]")
 
-plt.tight_layout()
+fig_theta.colorbar(im_t2, ax=[ax_t1, ax_t2], label="Faza theta_i(t) [radiany]")
+
+
 plt.show()

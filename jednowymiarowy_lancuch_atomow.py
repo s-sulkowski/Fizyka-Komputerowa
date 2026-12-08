@@ -1,12 +1,12 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-N = 50
-dt = 0.02        
-delta = 0.1    
-alpha = 1.0      
-m = 1.0         
-Nt = 5000        
+N = 50 # ilość atomów
+dt = 0.02    # krok czasowy    
+delta = 0.1  # długość spoczynkowa sprężyny  
+alpha = 1.0  # prawo Hooke'a (stała sprężystości)    
+m = 1.0         # masa atomów
+Nt = 5000        # liczba kroków czasowych
 
 x0 = np.arange(N + 1) * delta
 x_max = x0[-1]
@@ -16,7 +16,7 @@ sigma = 3.0 * delta  # szerokość paczki gaussowskiej
 
 # Warunki początkowe 
 x = np.copy(x0)
-# Zaburzamy tylko atomy wewnętrzne 
+#Zaburzenia Atomow w postaci dwóch paczek gaussowskich
 x[1:-1] += (delta / 3.0) * np.exp(-((x0[1:-1] - x_L) ** 2) / (2 * sigma ** 2)) \
          - (delta / 3.0) * np.exp(-((x0[1:-1] - x_R) ** 2) / (2 * sigma ** 2))
 v = np.zeros(N + 1)
@@ -24,7 +24,7 @@ v = np.zeros(N + 1)
 # Wektor stanu y przechowuje jednocześnie położenia i prędkości: 
 y = np.concatenate([x, v])
 
-# Prawa strona układu równań RRZ 1. rzędu
+# Prawa strona układu równań 
 def f(t, y):
     curr_x = y[:N + 1]
     curr_v = y[N + 1:]
