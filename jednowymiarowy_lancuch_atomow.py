@@ -8,14 +8,13 @@ alpha = 1.0
 m = 1.0         
 Nt = 5000        
 
-
 x0 = np.arange(N + 1) * delta
 x_max = x0[-1]
 x_L = x_max / 4.0
 x_R = 3.0 * x_max / 4.0
 sigma = 3.0 * delta  # szerokość paczki gaussowskiej
 
-# Warunki początkowe (wzory 12 i 13)
+# Warunki początkowe 
 x = np.copy(x0)
 # Zaburzamy tylko atomy wewnętrzne 
 x[1:-1] += (delta / 3.0) * np.exp(-((x0[1:-1] - x_L) ** 2) / (2 * sigma ** 2)) \
@@ -37,7 +36,7 @@ def f(t, y):
     dxdt[1:-1] = curr_v[1:-1]
     dvdt[1:-1] = (alpha / m) * (curr_x[:-2] - 2.0 * curr_x[1:-1] + curr_x[2:])
     
-    # Skrajne atomy (i=0 oraz i=N) mają pochodne równe 0 (już zainicjalizowane zerami)
+    # Skrajne atomy (i=0 oraz i=N) mają pochodne równe 0 
     return np.concatenate([dxdt, dvdt])
 
 def RK4(f, t, y, dt):
@@ -91,7 +90,7 @@ im = ax2.imshow(
     dx_history,
     aspect="auto",
     origin="lower",
-    extent=[0, N, 0, Nt * dt],
+    extent=[0, N, 0, Nt * dt], #przesklaowanie numeru kroku na czas
     cmap="RdBu_r"
 )
 ax2.set_title("Propagacja zaburzenia $\\delta x_i(t)$")
