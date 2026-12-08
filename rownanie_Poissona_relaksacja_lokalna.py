@@ -60,7 +60,7 @@ def relaksacja_lokalna(omega):
     print(f"Relaksacja lokalna (omega = {omega}) zakończona po {it} iteracjach (S = {S_aktualne:.6f}).")
     return V, historia_S
 
-# 3. Uruchomienie dla wszystkich omega z Zadania 4
+# 3. Uruchomienie dla wszystkich omega (parametr relaksacji) decyduje on o poprawce jaka nakldamy
 wartosci_omega = [1.0, 1.4, 1.8, 1.9]
 wyniki_S = {}
 V_19 = None
@@ -71,7 +71,7 @@ for w in wartosci_omega:
     if w == 1.9:
         V_19 = V_wynik
 
-# 4. Pole elektryczne dla omega = 1.9 (Zadanie 5)
+
 Ex = np.zeros_like(V_19)
 Ey = np.zeros_like(V_19)
 Ex[1:-1, 1:-1] = -(V_19[2:, 1:-1] - V_19[:-2, 1:-1]) / (2 * dx)
@@ -79,10 +79,10 @@ Ey[1:-1, 1:-1] = -(V_19[1:-1, 2:] - V_19[1:-1, :-2]) / (2 * dx)
 Ey[0, 1:-1] = -(V_19[0, 2:] - V_19[0, :-2]) / (2 * dx)
 Ey[-1, 1:-1] = -(V_19[-1, 2:] - V_19[-1, :-2]) / (2 * dx)
 
-# 5. Rysowanie wykresów (Zadania 4 i 5)
+
 fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(16, 5))
 
-# Zadanie 4: Wszystkie omega na jednym wykresie
+
 for w in wartosci_omega:
     ax1.plot(wyniki_S[w], label=f"$\\omega = {w}$ ({len(wyniki_S[w])-1} it.)")
 ax1.set_title("Zad. 4: Zbieżność S dla różnych $\\omega$")
