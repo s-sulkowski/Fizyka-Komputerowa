@@ -29,12 +29,9 @@ def policz_r(theta):
 def simulate_kuramoto(K):
     # Prawa strona równania 
     def f_kuramoto(t, theta):
-        dtheta = np.zeros(N_osc)
-        for i in range(N_osc):
-            # wpływ wszystkich oscylatorów na i-ty oscylator
-            suma_sinusow = np.sum(np.sin(theta - theta[i]))
-            dtheta[i] = omega[i] + (K / N_osc) * suma_sinusow
-        return dtheta
+       #liczymy srednia faze i rytm oraz na podstawie tego liczy predkosc katowa
+       r, psi = policz_r(theta)
+       return omega + K * r * np.sin(psi - theta)
     
     theta = np.copy(theta_init)
     t_arr = np.zeros(Nt_2)
@@ -67,7 +64,6 @@ plt.legend()
 plt.grid(True)
 plt.tight_layout()
 
-# --- WYKRES 2: Wykresy biegunowe na koniec symulacji ---
 fig_polar, (ax_p1, ax_p2) = plt.subplots(1, 2, subplot_kw={'projection': 'polar'}, figsize=(11, 5))
 
 theta_end_funkc = np.mod(theta_hist_funkc[-1], 2 * np.pi)
@@ -90,13 +86,15 @@ ax_p2.set_rticks([])
 
 plt.tight_layout()
 
-# --- WYKRES 3: Mapy cieplne faz ---
+
 fig_theta, (ax_t1, ax_t2) = plt.subplots(
     1, 2, figsize=(13, 5), sharey=True, layout="constrained"
 )
 
+krok_rysowania = 10  
+
 im_t1 = ax_t1.imshow(
-    theta_hist_funkc.T % (2 * np.pi),
+    theta_hist_funkc[::krok_rysowania].T % (2 * np.pi),
     aspect="auto",
     origin="lower",
     extent=[0, Nt_2 * dt_2, 0, N_osc],

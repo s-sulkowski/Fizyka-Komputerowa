@@ -24,7 +24,6 @@ def relaksacja_lokalna(omega):
     # Tworzymy jedną tablicę V i maskę nanorurki
     V = np.zeros((Nx + 1, Ny + 1))
     maska_nanorurki = np.zeros((Nx + 1, Ny + 1), dtype=bool)
-    
     for i in range(Nx + 1):
         for j in range(Ny + 1):
             if (x[i] - x_mid)**2 + (y[j] - y_mid)**2 <= Rc**2:

@@ -32,11 +32,10 @@ def f(t, y):
     dxdt = np.zeros(N + 1)
     dvdt = np.zeros(N + 1)
     
-    # Dla atomów wewnętrznych i = 1, ..., N-1
+  
     dxdt[1:-1] = curr_v[1:-1]
     dvdt[1:-1] = (alpha / m) * (curr_x[:-2] - 2.0 * curr_x[1:-1] + curr_x[2:])
-    
-    # Skrajne atomy (i=0 oraz i=N) mają pochodne równe 0 
+
     return np.concatenate([dxdt, dvdt])
 
 def RK4(f, t, y, dt):
@@ -76,7 +75,7 @@ np.savetxt("wychylenia_atomow.txt", dx_history, header="Wychylenia delta_x_i(t) 
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
 
-# 1. Wykres energii w funkcji czasu
+
 ax1.plot(t_arr, T_arr, label="Energia kinetyczna (T)")
 ax1.plot(t_arr, U_arr, label="Energia potencjalna (U)")
 ax1.plot(t_arr, E_arr, "--", color="black", label="Energia całkowita (E)")
