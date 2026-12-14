@@ -10,6 +10,7 @@ t_anlityczne = np.linspace(tstart,tend,500)
 def y_dok (t):
     return np.exp(lamb*t)
 ax[0].plot(t_anlityczne,y_dok(t_anlityczne),label='porownanie metod', color='green')
+
 for dt in delta_t:
     t_rk4 = np.arange(tstart,tend + dt/2,dt)
     y_rk4 = np.zeros(len(t_rk4))
